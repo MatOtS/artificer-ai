@@ -1,6 +1,6 @@
 # Artificer roadmap
 
-Current version: v0.4 (alpha). Items come from `BACKLOG.md` (IDs `B-xxx`). Rule: **no phase starts until the previous one has been used on real work and its usage feedback reviewed.** Order inside a phase is a suggestion, not a commitment.
+Current version: v0.5 (alpha). Items come from `BACKLOG.md` (IDs `B-xxx`). Rule: **no phase starts until the previous one has been used on real work and its usage feedback reviewed.** Order inside a phase is a suggestion, not a commitment.
 
 ## Phase 0 · Artificer Method and dogfooding (now)
 Goal: rebuild the core before anything else, then use it on real projects and find out how it performs.
@@ -11,27 +11,28 @@ Done:
 - v0.2.2: active map (current code per file + one question), walkthrough in parts, `core` ramp by skill and tool level, tech profile (self-assessed per tool, checked against evidence; optional survey in onboarding).
 - v0.3: **the human decides what and how** at every level. The AI asks design decisions and never answers them; options only on request, in no order of preference, no recommendation; data-based suggestion only when asked or stuck. Decisions step at the start of Map, decisions as a binding contract in Build and Verify (revisited only on a concrete clash), project commands ask instead of proposing. Inline explain: short explanations inside the questions, at every level.
 - v0.4: **first public version.** Own repository (MIT), one source (`core/`) and an installer for Claude Code, Codex, GitHub Copilot (VS Code) and OpenCode, `custom/` overlay, uninstaller with backups, user data in `data/`, sheet in the profile language (B-020 dropped, B-022, B-024, B-025, B-026).
+- v0.5: from the author's own usage feedback (the spec never converges, the AI uses you instead of you using it, nobody reads giant diffs). **Three work modes** (`golem` default, `familiar`, `wand`) replace the four Learning levels; Learning is `on | off`; the spec is closed in about 25 minutes with the rest parked as questions; only one-way decisions are asked before building; verification by behavior in three layers (machines with the project's own checks, QA guide, directed reading of dangerous zones); the AI interrupts only for catastrophic risks; warm-up questions anchored to `file:line-range`; XP by mode (0.15, 0.5, 1.0).
 Next:
 - B-019 Run `/artificer-upgrade` on existing projects.
-- B-018 At least one real work item at each level (`off`, `assist`, `core`, `full`) and one `/artificer-quick`.
+- B-018 At least one real work item in each work mode (`golem`, `familiar`, `wand`) and one `/artificer-quick`.
 - Testers on each AI tool; usage feedback through GitHub issues: what worked, what was slow, what felt like losing control, bugs.
-Exit: 2 to 4 weeks of use, feedback reviewed, fixes listed. Small fixes go into v0.4.x patches; big structural changes still belong to Phase 0.
+Exit: 2 to 4 weeks of use, feedback reviewed, fixes listed. Small fixes go into v0.5.x patches; big structural changes still belong to Phase 0.
 
-## Phase 1 · v0.5 · Staying sharp (cheap wins)
+## Phase 1 · v0.6 · Staying sharp (cheap wins)
 Goal: protect the human review step and the user's skills with low-effort changes.
 - B-007 Cold start rule.
 - B-009 Weekly gym quota.
 - B-028 Review and explain confidence calibration.
 - Whatever Phase 0 feedback asks for.
 
-## Phase 2 · v0.6 · Visual layer
+## Phase 2 · v0.7 · Visual layer
 Goal: make progress and knowledge of the code visible.
 - B-005 Pixel art source and licenses.
 - B-001 Pixel-art character sheet.
 - B-003 Codemap as explored map (fog of war).
 - B-002 Dungeon map of the project (work items as floors, slices as rooms).
 
-## Phase 3 · v0.7 · Evidence and metrics
+## Phase 3 · v0.8 · Evidence and metrics
 Goal: base the framework on stronger evidence and detect decline early.
 - B-006 Research note on skill atrophy.
 - B-010 Atrophy early warning.
@@ -39,7 +40,7 @@ Goal: base the framework on stronger evidence and detect decline early.
 - B-016 Reviewing XP from real PRs.
 - B-014 Intent-first PR description.
 - B-017 Review metrics.
-- B-027 Task time tracking and estimates per Learning level (a minimal manual log could start earlier).
+- B-027 Task time tracking and estimates per work mode (a minimal manual log could start earlier).
 
 ## Phase 4 · v1.0 · Stable
 Goal: stable enough for anyone to rely on it.

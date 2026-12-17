@@ -10,7 +10,7 @@ Spec: `work/NNN-name/spec.md`
 |---|---|---|---|
 
 ## Slices
-Each slice: at most 200 changed lines, in dependency order.
+Each slice: small enough to test and check on its own (about 200 changed lines or less), in dependency order.
 - [ ] **S1. <Description>.** Scenarios: <names>. Files: <files>.
   - Done when: <scenario tests green + any extra check>.
 - [ ] **S2. <Description>.** Scenarios: <names>. Files: <files>.
@@ -20,7 +20,7 @@ Each slice: at most 200 changed lines, in dependency order.
 <Changes to the data model or storage and compatibility with existing data. "None" if none.>
 
 ## Decisions
-Every design decision is the user's (artificer skill, Decisions belong to the human). Binding: Build stops on anything not listed here.
+Every design decision is the user's (artificer skill, Decisions belong to the human). One-way decisions are decided before this map is approved; reversible ones are added here as they appear while building. Binding: Build stops on a one-way decision not listed here.
 | Decision point | Type (one-way / reversible) | Decided | Discarded alternatives | Reason (the user's words) | Decided by |
 |---|---|---|---|---|---|
 
@@ -28,4 +28,4 @@ Existing decisions that apply (cite, do not ask again unless the work clashes wi
 Revisited: <old decision> → `superseded by` <new decision row>, with what it affects.
 
 ## Risks
-<What can go wrong and how it is mitigated. These feed the risk map in Verify.>
+<What can go wrong and how it is mitigated. These feed the dangerous zones of the verification (layer 3).>

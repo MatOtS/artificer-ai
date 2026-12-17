@@ -49,7 +49,7 @@
     "col_mode": "Modo",
     "col_xp": "XP",
     "col_evidence": "Evidencia",
-    "xp_empty": "Aún no hay XP. Empieza con una tarea en assist o pide una lectura guiada.",
+    "xp_empty": "Aún no hay XP. Empieza con una tarea en familiar o pide una lectura guiada.",
     "footer": "Generado el {date} desde character.json. El nivel solo sube superando una Prueba.",
     "meanings": {
       "logic": ["Sigue condiciones simples con ayuda", "Predice salidas incluidos inputs vacíos y límites", "Encuentra el input que rompe una condición y simplifica condicionales", "Razona sobre cambios de estado e invariantes de bucles", "Razona sobre concurrencia y orden de ejecución"],
@@ -130,7 +130,7 @@
     "col_mode": "Mode",
     "col_xp": "XP",
     "col_evidence": "Evidence",
-    "xp_empty": "No XP yet. Start with a task at assist or ask for a guided read.",
+    "xp_empty": "No XP yet. Start with a task in familiar or ask for a guided read.",
     "footer": "Generated on {date} from character.json. A level only goes up by passing a Trial.",
     "meanings": {
       "logic": ["Follows simple conditions with help", "Predicts outputs including empty inputs and boundaries", "Finds the input that breaks a condition and simplifies conditionals", "Reasons about state changes and loop invariants", "Reasons about concurrency and execution order"],

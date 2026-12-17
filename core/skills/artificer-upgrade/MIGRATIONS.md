@@ -4,6 +4,22 @@ Current version: see `{{ARTIFICER_HOME}}/VERSION`. A project several versions be
 
 Version line in a project: `STATUS.md` → `## Workflow` → `- Framework: Artificer v<version>`. No line means **unversioned**.
 
+## v0.5 (alpha) · from v0.4
+Work modes (`golem | familiar | wand`) replace the four Learning levels; Learning becomes `on | off`; the spec is closed in about 25 minutes with the rest parked; verification is by behavior in three layers. Never touches code or the content of specs and maps.
+1. Tell the user in 4 lines what changes in their work: who writes the code is now a Work mode (`golem`: the AI works alone and you verify the behavior; `familiar`: the AI writes in short steps and you steer; `wand`: you write the logic); Learning is a separate on/off switch; the spec is "good enough to start" with open questions parked; you verify the behavior with a short guide and read only the dangerous zones, not the whole diff.
+2. **Ask** (the meaning of the setting changed, never convert silently). Propose the mapping, show it and apply it after the user agrees or edits it:
+   | Old `Learning` | New |
+   |---|---|
+   | `off` | Work mode `golem`, Learning `off` |
+   | `assist` | Work mode `familiar`, Learning `on` |
+   | `core`, `full`, legacy `on` | Work mode `wand`, Learning `on` |
+3. `STATUS.md` → `## Workflow`: replace `- Learning: <old>` with `- Work mode: <mode>` and `- Learning: <on|off>`.
+4. **Output style** (Claude Code only): `golem` leaves `outputStyle` unset, `familiar` → `Explanatory`, `wand` → `Learning` in the project's `.claude/settings.local.json`. Show the change first.
+5. **Verification tools**: detect the checks the project already has (test runner, types, lint, architecture rules, mutation testing, security and secret scanners) and add the `## Verification tools` section to the project `{{PROJECT_RULES}}` (template `templates/project-rules.md`). Never suggest or install tools. None found: write them as `none` and tell the user the automatic layer will be skipped.
+6. Open specs (status `draft` or `approved` with unchecked slices): rename their `## Open questions` heading to `## Parked questions` and add `## Rules` if missing, empty, shown and approved first (this is the one place a migration touches a spec: a heading, never the content). Maps are not touched; the slice size limit is now only a sizing aid.
+7. If the project is listed in `{{ARTIFICER_HOME}}/data/projects.json` with the old `level`, convert that entry with the same table (`"mode"` and `"learning"`). If the profile still has `default_level` (version 2), run the profile conversion described in `artificer-onboard` (version 3).
+8. Update `- Framework: Artificer v0.5`.
+
 ## v0.4 (alpha) · from v0.3
 First public version: Artificer is installed from its own repository for Claude Code, Codex, GitHub Copilot (VS Code) and OpenCode. Nothing changes in projects.
 1. Tell the user in 1 line that the framework is now installed from a repository and works with several AI tools; their project needs no change.

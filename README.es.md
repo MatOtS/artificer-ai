@@ -1,14 +1,14 @@
 # Artificer
 
-**v0.4 (alpha)** · [Read in English](README.md)
+**v0.5 (alpha)** · [Read in English](README.md)
 
 Un framework para programar con IA sin perder el control del código. Nunca vibecoding.
 
 En los mundos de fantasía, el artífice construye sus propias criaturas mecánicas y conoce cada pieza, así que nunca se vuelven contra él. Aquí la criatura es la IA: escribe rápido, y tú sigues siendo el arquitecto.
 
 ## Qué es, en corto
-- **Para qué**: la IA escribe el código, pero tú decides qué se construye y cómo, entiendes cada cambio antes de aprobarlo y te mantienes afilado (o mejoras) mientras trabajas.
-- **Cómo**: un ciclo por tarea, decisiones de diseño que siempre son tuyas, cuatro niveles de quién escribe el código y una capa de aprendizaje que mide lo que sabes de verdad.
+- **Para qué**: la IA escribe el código, pero tú decides qué se construye y las partes difíciles de deshacer del cómo, verificas que funciona y te mantienes afilado (o mejoras) mientras trabajas.
+- **Cómo**: un ciclo corto por tarea, tres modos de trabajo para decidir quién escribe el código, verificación por comportamiento en lugar de leer diffs enormes y una capa de aprendizaje opcional que mide lo que sabes de verdad.
 - **Dónde**: dentro de tu agente de código preferido: Claude Code, Codex, GitHub Copilot (VS Code) u OpenCode.
 
 ## Cómo funciona
@@ -16,25 +16,28 @@ En los mundos de fantasía, el artífice construye sus propias criaturas mecáni
 
 | Paso | Comando | Tú |
 |---|---|---|
-| Intención y ejemplos (Dado/Cuando/Entonces = la spec) | `/artificer-spec` | los defines |
-| Explorar, decisiones, mapa de cambios (tramos de 200 líneas como máximo) | `/artificer-map` | tomas cada decisión de diseño y apruebas el mapa |
-| Construir, un tramo a la vez, tests primero | `/artificer-build` | escribes lo que diga tu nivel |
-| Verificar y cerrar | `/artificer-verify` | revisas con un mapa de riesgo y apruebas el diff |
+| Intención, reglas y ejemplos (Dado/Cuando/Entonces = la spec), en unos 25 minutos; el resto se aparca como preguntas | `/artificer-spec` | los defines |
+| Explorar, decisiones difíciles de deshacer, mapa | `/artificer-map` | tomas las decisiones de diseño irreversibles y apruebas el mapa |
+| Construir, tests primero | `/artificer-build` | lo que diga tu modo |
+| Verificar y cerrar | `/artificer-verify` | lo pruebas con una guía corta y lees las zonas marcadas |
 
 Cambios pequeños: `/artificer-quick`. Los documentos del proyecto (producto, principios, diseño, arquitectura) tienen sus propios comandos.
 
-**2. Tus decisiones.** La IA plantea las decisiones de diseño (stack, estructura, patrones, datos, contratos) y nunca las responde. Opciones solo si las pides, con pros y contras y sin recomendación. Nada sin decidir se construye.
+**2. Tus decisiones.** La IA plantea las decisiones de diseño (stack, estructura, patrones, datos, contratos) y nunca las responde. Las difíciles de deshacer se deciden antes de construir; las reversibles, cuando aparecen. Opciones solo si las pides, con pros y contras y sin recomendación. Nada irreversible se construye sin decidir.
 
-**3. Cuatro niveles: quién escribe el código**
+**3. Tres modos de trabajo: quién escribe el código**
 
-| | off | assist | core | full |
-|---|---|---|---|---|
-| Quién escribe | la IA | la IA | tú escribes la lógica y las aserciones de los tests | tú escribes todo |
-| Qué haces además de decidir y aprobar | revisar | predecir, explicar, responder preguntas sobre el código | | |
+| | `golem` (por defecto) | `familiar` | `wand` |
+|---|---|---|---|
+| Idea | la IA trabaja sola y tú verificas | la IA escribe en pasos cortos y tú diriges | tú escribes la lógica y la IA navega |
+| Quién escribe | la IA | la IA | tú la lógica y las aserciones de los tests, la IA el andamiaje |
+| Conoces el código porque | lees las zonas peligrosas | viste cada paso nacer | lo escribiste tú |
 
-**4. Aprender mientras trabajas.** Explicaciones cortas dentro de las preguntas cuando un concepto parece nuevo para ti, lecturas guiadas del código que no conoces, repaso espaciado de tus errores, un codemap del código que conoces y una ficha de personaje honesta (`/artificer-stats`) donde los niveles solo suben superando pruebas.
+**4. Verificación en tres capas.** Nadie sigue leyendo un diff de 1000 líneas, así que: (1) las máquinas ejecutan solo las comprobaciones que tu proyecto ya tiene, (2) tú pruebas el comportamiento con una guía de 2 a 5 minutos sacada de los escenarios, (3) lees solo las zonas peligrosas (auth, datos y borrados, migraciones, dinero, secretos, llamadas externas), cada una como `archivo:rango-de-líneas`. La IA interrumpe por su cuenta solo ante riesgos catastróficos y, por lo demás, te deja equivocarte.
 
-**5. Git, siempre tuyo.** La IA solo propone rama, mensaje de commit y PR. Los ejecuta solo con tu orden expresa y nunca añade atribución a la IA.
+**5. Aprendizaje, activado o no.** Activado: preguntas de calentamiento que señalan código real (`archivo:rango-de-líneas`), explicaciones cortas dentro de las preguntas cuando un concepto parece nuevo, repaso espaciado de tus errores, un codemap del código que conoces y una ficha de personaje honesta (`/artificer-stats`) donde los niveles solo suben superando pruebas.
+
+**6. Git, siempre tuyo.** La IA solo propone rama, mensaje de commit y PR. Los ejecuta solo con tu orden expresa y nunca añade atribución a la IA.
 
 ## Instalación
 Requiere Git y Python 3.8 o superior (en Linux y macOS el comando puede ser `python3`; en Windows, `python` o `py`).

@@ -11,7 +11,8 @@ Last updated: <date>
 - Ownership: own | external
 - Mode: automatic | manual
 - Artificer files: tracked | local-only
-- Learning: off | assist | core | full
+- Work mode: golem | familiar | wand
+- Learning: on | off
 - Framework: Artificer v<version>
 
 ## Work items

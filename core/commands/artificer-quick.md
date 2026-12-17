@@ -4,19 +4,19 @@ argument-hint: '[change]'
 model: sonnet
 effort: medium
 ---
-Use the artificer skill. Read the Learning level (`STATUS.md`, else `{{ARTIFICER_HOME}}/data/projects.json`, else the profile) and follow `learning-levels.md` for it.
+Use the artificer skill. Read the Work mode and Learning (`STATUS.md`, else `{{ARTIFICER_HOME}}/data/projects.json`, else the profile) and follow `modes.md` for them.
 
 Change: $ARGUMENTS
 
 1. Size it: **trivial** (no behavior change: a text, a value, a line) or **small** (one behavior, one slice, at most 3 files, no data model change). Anything bigger: recommend `/artificer-spec` and stop.
 2. Present, and wait for approval:
    - Intent (1-2 lines).
-   - Decisions: any decision point (artificer skill, Decisions belong to the human), asked and decided by the user before the map; options only on request, in no order of preference, no recommendation. None: say "sin decisiones" in one line.
+   - Decisions: any **one-way** decision point (artificer skill, Decisions belong to the human), asked and decided by the user before the map; options only on request, in no order of preference, no recommendation. Reversible ones are decided while building. None: say "no decisions" in one line.
    - Small only: 1 to 3 Given/When/Then examples.
-   - Active map (`learning-levels.md`): per file, the current code where the change goes (at `assist`+: ask the user's prediction first, then one question about one file). Ask the level of any tool missing from the tech profile.
-   - Knowledge gate if the code is unknown to the user.
+   - Map: `golem` → files with `file:line-range` and one line each; `familiar` and `wand` → the active map (`modes.md`), the current code per file. Ask the level of any tool missing from the tech profile (Learning on).
+   - Knowledge gate if the code is unknown to the user (Learning on, `golem` and `familiar`).
 3. Git proposal for the branch `fix/short-name` or `feat/short-name` from an up to date `main` (artificer skill, Git proposals). Do not write code on `main`: wait until the user (or an express order at `automatic`) has created the branch.
-4. Small: scenario tests first (red), then code, per level. Trivial: the change and the existing tests.
-5. Gate through `test-runner`, then the two-pass review (artificer skill) per level, then show the diff and wait for its approval.
+4. Small: scenario tests first (red), then code, per mode (as in `/artificer-build`). Trivial: the change and the existing tests.
+5. Layer 1 through `test-runner`, then the verification (`modes.md`): for a small change the QA guide (2 or 3 steps) and the directed reading; for a trivial one a one-step check. `golem` adds the 5-line summary. Wait for "ok" or what failed.
 6. If the change alters a behavior described in a work item's examples, update those examples (living spec).
-7. Note it in `STATUS.md` (projects with the method). Git proposal: commit `fix:` or `feat:`, push and PR against `main`. Update codemap, Review queue and XP.
+7. Note it in `STATUS.md` (projects with the method). Git proposal: commit `fix:` or `feat:`, push and PR against `main`. With Learning on, update codemap, Review queue and XP.

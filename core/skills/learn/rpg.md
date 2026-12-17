@@ -9,9 +9,9 @@ All nine attributes are core: the overall rank is the lowest of them.
 
 | Key | Name shown | Primary mode | Also trained inside |
 |---|---|---|---|
-| `reading` | Reading | guided read (`modes/guided-read.md`), assist checkpoints, Lead-and-Reveal | |
-| `tracing` | Tracing | guided trace (`modes/guided-trace.md`), Follow questions in assist checkpoints | |
-| `reviewing` | Reviewing | user review (`modes/user-review.md`), Spot question in every assist slice, risk-map findings at any level | |
+| `reading` | Reading | guided read (`modes/guided-read.md`), warm-up locate questions | |
+| `tracing` | Tracing | guided trace (`modes/guided-trace.md`) | |
+| `reviewing` | Reviewing | user review (`modes/user-review.md`), problems the user finds in the QA guide or in the directed reading, corrections the user makes to a `familiar` step | |
 | `debugging` | Debugging | `artificer-debug` | |
 | `code_writing` | Code Writing | `navigator`, `senior-review` | |
 | `knowledge` | Knowledge | `artificer-explain` | |
@@ -40,14 +40,14 @@ Every step of a mode is tagged with the attribute it trains (see each mode's `##
 - **Cap: at most 4 attributes earn XP in one session.** If more qualify, keep the primary, the block, and the tagged attributes with the most answers (ties: the lowest attribute level).
 - Log each entry separately with `mode` set to `<mode>`, `<mode>+block` or `<mode>+steps`.
 
-### assist checkpoints
-- Each checkpoint answer inside a task at `assist` is tagged: change-map prediction → `code_writing` (or `logic` for the algorithm); Lead-and-Reveal and locate questions → `reading`; Follow questions → `tracing`; predict → `logic`; protect → `testing`; data questions → `data`; Spot question and any risk-map finding by the user → `reviewing`. Same formula with the `assist` level multiplier (0.5) for every entry.
-- Max 3 attributes per slice, and `reviewing` (Spot) always counts within them; a tagged attribute needs only 1 answer here (checkpoints are short by design).
-- At `off`, `core` and `full`, a finding the user raises during the human review pass also gives a `reviewing` entry (level multiplier applies).
-- `mode: assist-checkpoints`. "rápido" or "salta" gives 0 XP.
+### Inside a task
+- No question is mandatory, so XP inside a task comes from what the user really does, tagged by attribute: logic, test assertions and failure diagnosis in `wand` (`code_writing`, `logic`, `testing`, `debugging`, see `modes/navigator.md`); a problem the user finds in the QA guide, in the directed reading or by correcting a `familiar` step → `reviewing`; the one-line explain-back of a mini-explain → `knowledge`; warm-up answers → their own attribute.
+- Same formula with the Work mode multiplier (see XP formula); a tagged attribute needs only 1 answer here (tasks are short by design).
+- Max 3 attributes per task. "rápido" or "salta" gives 0 XP. With Learning off there is no XP.
+- `mode`: `golem-build`, `familiar-build` or `wand-build`.
 
 ### Mode names
-Valid `mode` values in `xp_log`: `guided-read`, `guided-trace`, `user-review`, `senior-review`, `navigator`, `assist-checkpoints`, `core-build`, `full-build`, `verify-review`, `artificer-debug`, `artificer-explain`, `artificer-trial`, `warm-up`, optionally with `+block` or `+steps`. Never the retired `learn-*` names (they remain only in old history).
+Valid `mode` values in `xp_log`: `guided-read`, `guided-trace`, `user-review`, `senior-review`, `navigator`, `golem-build`, `familiar-build`, `wand-build`, `verify-review`, `artificer-debug`, `artificer-explain`, `artificer-trial`, `warm-up`, optionally with `+block` or `+steps`. Never the retired `learn-*` names (they remain only in old history).
 
 ## XP formula
 `xp = floor(base * hint_mult * result_mult * other_mult)`
@@ -57,7 +57,7 @@ Valid `mode` values in `xp_log`: `guided-read`, `guided-trace`, `user-review`, `
 - `result_mult` from the closing summary or final answer: correct 1.0, partial 0.6, wrong 0.2.
 - `other_mult` (multiply together when several apply, otherwise 1.0):
   - Same topic (same file, flow or concept) already logged for this attribute in the last 7 days: 0.5.
-  - Inside a task (any `/artificer-*` build), the Learning level multiplier: `off` 0, `assist` 0.5, `core` 0.75, `full` 1.0 (see `learning-levels.md`).
+  - Inside a task (any `/artificer-*` build), the Work mode multiplier: `golem` 0.15, `familiar` 0.5, `wand` 1.0 (see `modes.md`). With Learning off, no XP.
 - Zero XP when the user said "salta", or when the answer came from the AI rather than the user.
 - `evidence`: one line with `file:line` (or the concept) and what the user actually did right or wrong. No evidence, no entry.
 

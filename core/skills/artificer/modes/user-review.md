@@ -1,6 +1,6 @@
 # Mode: User review with scoring
 
-Used by the Artificer cycle in: Verify (user reviews first and is scored), or any PR the user must review. Not a command: the `artificer` skill and the `/artificer-*` commands load this file when the step needs it. Log XP with `mode: user-review`.
+Used on request, or offered once after a `golem` or `familiar` task when Learning is on: the user reviews a diff or PR first and is scored. Not a command: the `artificer` skill and the `/artificer-*` commands load this file when the step needs it. Log XP with `mode: user-review`.
 
 Follow the `learn` skill: shared rules, hint ladder, levels and progress protocol.
 

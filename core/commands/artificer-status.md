@@ -14,7 +14,7 @@ If a work item was given, read `work/<it>/spec.md`, `map.md` and `STATUS.md`, an
 - Exact next command
 
 If not, read `STATUS.md` and `work/`, and reply with:
-- Project phase and Learning level
+- Project phase, Work mode and Learning
 - Active work item
 - Table of work items with size, status and slices
 - Blockers

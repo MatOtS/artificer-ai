@@ -1,6 +1,6 @@
 ---
 name: artificer-debug
-description: 'ARTIFICER · Debugging coach for real bugs: reproduce, isolate, hypotheses, root cause, the user writes the fix and a prevention test. Use when the user reports a bug, an error or a failing test outside an Artificer build, and the Learning level is core or full (at assist, suggest it; at off, fix it with a walkthrough).'
+description: 'ARTIFICER · Debugging coach for real bugs: reproduce, isolate, hypotheses, root cause, the user writes the fix and a prevention test. Use when the user reports a bug, an error or a failing test outside an Artificer build, and Learning is on in `wand` (in `familiar`, suggest it; in `golem` or with Learning off, just fix it).'
 argument-hint: '[description of the problem or error]'
 allowed-tools: Read, Grep, Glob, Bash(git diff:*), Bash(git status:*), Bash(git log:*)
 model: sonnet

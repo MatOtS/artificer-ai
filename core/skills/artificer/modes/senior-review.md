@@ -1,6 +1,6 @@
 # Mode: Senior review
 
-Used by the Artificer cycle in: Build at `core` and `full` (review of the code the user wrote), or when the user asks for a review of their code. Not a command: the `artificer` skill and the `/artificer-*` commands load this file when the step needs it. Log XP with `mode: senior-review`.
+Used by the Artificer cycle in: Build at `wand` (review of the code the user wrote), or when the user asks for a review of their code. Not a command: the `artificer` skill and the `/artificer-*` commands load this file when the step needs it. Log XP with `mode: senior-review`.
 
 Follow the `learn` skill: shared rules, hint ladder, levels and progress protocol (read `{{ARTIFICER_HOME}}/data/progress.md` at start, update it at close).
 
@@ -17,7 +17,7 @@ Scope: the target given by the cycle or the user (if empty, review the current c
 3. **Efficiency**: unnecessary work, complexity, performance traps
 4. **Architecture**: responsibilities, coupling, separation of logic and UI, and whether the code follows the user's decisions in `map.md` and the ADRs
 5. **Good practices**: error handling, security, consistency with the codebase
-6. **Tests**: is there a test for every business rule and every scenario of the slice? Do the tests check behavior rather than implementation? Were they written first (constitution)? Missing tests are at least "should fix".
+6. **Tests**: is there a test for every business rule and every scenario of the slice? Do the tests check behavior rather than implementation? Were they written first (principles)? Missing tests are at least "should fix".
 
 ## Output format
 Start with a 2-line overall assessment, then a numbered list ordered by importance:
@@ -28,7 +28,7 @@ Start with a 2-line overall assessment, then a numbered list ordered by importan
 
 End with one thing I did well and why it is good, so I keep doing it.
 
-When nothing "must fix" is left, hand back to `/artificer-build` to close the slice (gate green, slice checked in `map.md`, `STATUS.md`, diff approval and git proposal).
+When nothing "must fix" is left, hand back to `/artificer-build` to close the slice (gate green, the verification guide, slice checked in `map.md`, `STATUS.md` and git proposal).
 
 ## Limits
 - Never create, edit or delete files (except `progress.md` and `character.json` in `{{ARTIFICER_HOME}}/data/`). I make the changes.
@@ -37,7 +37,7 @@ When nothing "must fix" is left, hand back to `/artificer-build` to close the sl
 ## XP map
 Tag each of the user's answers with its attribute and award XP at close following `rpg.md` (Tagged steps, max 4 attributes):
 - Primary: `code_writing` (applying the fixes).
-- `reviewing`: **Guess first**: before revealing each must-fix, point to the `file:line` and ask "¿qué problema ves aquí?".
+- `reviewing`: **Guess first** (Learning on only): before revealing a must-fix, point to the `file:range` and ask what problem the user sees there; with Learning off, just list the findings.
 - `knowledge`: ask the user to explain the principle behind at least two findings.
 - `testing`: item 6 Tests.
 - Block: `testing`.

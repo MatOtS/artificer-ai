@@ -1,14 +1,14 @@
 # Artificer
 
-**v0.4 (alpha)** · [Leer en español](README.es.md)
+**v0.5 (alpha)** · [Leer en español](README.es.md)
 
 A framework to program with AI without losing control of the code. Never vibecoding.
 
 In fantasy worlds, the artificer builds their own mechanical creatures and knows every piece, so they never turn against their maker. Here the AI is the creature: it writes fast, and you stay the architect.
 
 ## What it is, in short
-- **What for**: the AI writes the code, but you decide what gets built and how, understand every change before approving it, and stay sharp (or get better) while you work.
-- **How**: a cycle per task, design decisions that are always yours, four levels of who writes the code, and a learning layer that measures what you really know.
+- **What for**: the AI writes the code, but you decide what gets built and the hard-to-undo parts of how, you verify that it works, and you stay sharp (or get better) while you work.
+- **How**: a short cycle per task, three work modes for who writes the code, verification by behavior instead of reading giant diffs, and an optional learning layer that measures what you really know.
 - **Where**: inside your preferred coding agent: Claude Code, Codex, GitHub Copilot (VS Code) or OpenCode.
 
 ## How it works
@@ -16,25 +16,28 @@ In fantasy worlds, the artificer builds their own mechanical creatures and knows
 
 | Step | Command | You |
 |---|---|---|
-| Intent and examples (Given/When/Then = the spec) | `/artificer-spec` | define them |
-| Explore, decisions, change map (slices of max 200 lines) | `/artificer-map` | make every design decision, approve the map |
-| Build, one slice at a time, tests first | `/artificer-build` | write as much as your level says |
-| Verify and close | `/artificer-verify` | review with a risk map, approve the diff |
+| Intent, rules and examples (Given/When/Then = the spec), in about 25 minutes; the rest is parked as questions | `/artificer-spec` | define them |
+| Explore, hard-to-undo decisions, map | `/artificer-map` | make the one-way design decisions, approve the map |
+| Build, tests first | `/artificer-build` | as much as your mode says |
+| Verify and close | `/artificer-verify` | try it with a short guide, read the marked zones |
 
 Small changes: `/artificer-quick`. Project docs (product, principles, design, architecture) have their own commands.
 
-**2. Your decisions.** The AI asks the design decisions (stack, structure, patterns, data, contracts) and never answers them. Options only when you ask, with pros and cons and no recommendation. Nothing undecided gets built.
+**2. Your decisions.** The AI asks the design decisions (stack, structure, patterns, data, contracts) and never answers them. Hard-to-undo ones are decided before building; reversible ones when they show up. Options only when you ask, with pros and cons and no recommendation. Nothing one-way gets built undecided.
 
-**3. Four levels: who writes the code**
+**3. Three work modes: who writes the code**
 
-| | off | assist | core | full |
-|---|---|---|---|---|
-| Who writes | AI | AI | you write the logic and test assertions | you write everything |
-| What you do besides deciding and approving | review | predict, explain, answer questions about the code | | |
+| | `golem` (default) | `familiar` | `wand` |
+|---|---|---|---|
+| Idea | the AI works alone, you verify | the AI writes in short steps, you steer | you write the logic, the AI navigates |
+| Who writes | AI | AI | you the logic and test assertions, the AI the scaffolding |
+| You know the code because | you read the dangerous zones | you saw every step born | you wrote it |
 
-**4. Learning inside the work.** Short explanations inside the questions when a concept seems new to you, guided reads of code you do not know, spaced review of your mistakes, a codemap of the code you know, and an honest character sheet (`/artificer-stats`) where levels only go up by passing trials.
+**4. Verification in three layers.** Nobody keeps reading a 1000-line diff, so: (1) machines run only the checks your project already has, (2) you try the behavior with a 2 to 5 minute guide built from the scenarios, (3) you read only the dangerous zones (auth, data and deletes, migrations, money, secrets, external calls), each as `file:line-range`. The AI interrupts on its own only before catastrophic risks and otherwise lets you make mistakes.
 
-**5. Git, always yours.** The AI only proposes branch, commit message and PR. It runs them only on your express order, and never adds AI attribution.
+**5. Learning, on or off.** When on: warm-up questions that point at real code (`file:line-range`), short explanations inside the questions when a concept seems new to you, spaced review of your mistakes, a codemap of the code you know, and an honest character sheet (`/artificer-stats`) where levels only go up by passing trials.
+
+**6. Git, always yours.** The AI only proposes branch, commit message and PR. It runs them only on your express order, and never adds AI attribution.
 
 ## Install
 Requires Git and Python 3.8+ (on Linux and macOS the command may be `python3`; on Windows, `python` or `py`).
